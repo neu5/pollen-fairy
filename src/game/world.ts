@@ -1,6 +1,6 @@
 import { TAU, mulberry32, pick } from '../util';
 import { THEMES } from '../themes';
-import type { Flower, LevelDef, Platform, World, Decor } from './types';
+import type { Decor, Entity, Flower, LevelDef, Platform, Spot, World } from './types';
 
 const FLOWER_COLORS = [
   { p: '#ff8fc7', d: '#e8609f' },
@@ -147,50 +147,37 @@ export function playerNear(w: World, x: number, y: number, r: number): boolean {
   return dx * dx + dy * dy < r * r;
 }
 
+// One missed flower still gives 3 stars.
 export function starsFor(w: World): number {
   const f = w.total ? w.collected / w.total : 1;
-  return f >= 0.9 ? 3 : f >= 0.5 ? 2 : 1;
+  return f >= 0.9 || w.total - w.collected <= 1 ? 3 : f >= 0.5 ? 2 : 1;
 }
 
 // ------------------------------------------------- keep flowers apart ----
 // Sleepy flowers must not sit on top of the special things in a level (friends, clocks, pots…).
 // After a level is set up, any flower too close to one slides sideways to a free place.
 
-interface Spot { x: number; y: number | null; r: number }   // y null = blocks the whole column
-
-// Some things are big and need more room around them.
-const BIG: Record<string, number> = {
-  Den: 270, MushroomHouse: 170, OwlTree: 230, SeasonTree: 230, Scale: 230, FoxDen: 170,
-  MoonStage: 330, SkyCastle: 220, ClockTower: 120, Nest: 140, SeedPatch: 110, Home: 130,
-};
-
-function spotsOf(e: unknown, w: World): Spot[] {
-  const o = e as Record<string, unknown>;
-  const name = (e as object).constructor?.name ?? '';
+function spotsOf(e: Entity): Spot[] {
+  if (e.flowerSpots) return e.flowerSpots();
+  const o = e as unknown as Record<string, unknown>;
   const out: Spot[] = [];
   const add = (x: unknown, y: unknown, r: number) => {
     if (typeof x === 'number' && isFinite(x)) out.push({ x, y: typeof y === 'number' && isFinite(y) ? y : null, r });
   };
-  if (name === 'River') { const a = o.a as number, b = o.b as number; for (let x = a; x <= b; x += 60) add(x, null, 60); return out; }
-  if (name === 'Updraft') { add(o.x, null, (o.width as number) / 2 + 40); return out; }
-  if (name === 'BigStone') { add(o.x, null, 130); return out; }
-  const r = BIG[name] ?? 95;
-  if (name === 'OwlTree' || name === 'Den') add(o.x, null, r);
-  else add(o.x, o.y, r);
+  add(o.x, o.y, e.room ?? 95);
   for (const list of [o.items, o.pts, o.stones]) if (Array.isArray(list)) for (const it of list) add(it?.x, it?.y ?? o.y, 90);
   if (Array.isArray(o.rounds)) for (const rd of o.rounds as { clouds?: { x: number; y: number }[] }[]) for (const c of rd.clouds ?? []) add(c.x, c.y, 100);
   if (o.pl && typeof o.pl === 'object') { const pl = o.pl as { x: number; w: number }; add(pl.x + pl.w / 2, null, pl.w / 2 + 50); }
   if (o.bridge && typeof o.bridge === 'object') { const b = o.bridge as { x: number; w: number; x0?: number }; if (typeof b.x0 !== 'number') add(b.x + b.w / 2, null, b.w / 2 + 40); }
-  void w;
   return out;
 }
 
 function spaceFlowers(w: World): void {
-  const spots = w.entities.flatMap(e => spotsOf(e, w));
+  const spots = w.entities.flatMap(spotsOf);
   if (!spots.length) return;
   const headY = (f: Flower, x: number) => (f.on ? f.on.y : w.ground(x)) - f.h;
   const free = (f: Flower, x: number) => spots.every(s => Math.abs(s.x - x) > s.r || (s.y != null && Math.abs(s.y - headY(f, x)) > 150));
-  const others = (f: Flower, x: number) => w.flowers.every(g => g === f || Math.abs(g.x - x) > 70 || (g.on !== f.on));
+  const others = (f: Flower, x: number, gap = 70) => w.flowers.every(g => g === f || Math.abs(g.x - x) > gap || (g.on !== f.on));
   for (const f of w.flowers) {
     if (free(f, f.x)) continue;
     let placed = false;
@@ -212,5 +199,21 @@ function spaceFlowers(w: World): void {
       // nowhere free: better to stay on its platform than float in the air
       if (!placed) f.on = on;
     }
+  }
+
+  // The level ends at its last task (or a friend's home). A flower so far past it that
+  // it is off the screen would be missed: bring it back.
+  const homes = w.entities.map(e => (e as { homeX?: number }).homeX ?? 0);
+  const end = Math.max(...homes, ...spots.filter(s => !s.scenery).map(s => s.x));
+  const past = w.flowers.filter(f => f.x > end + 300);
+  for (const f of past) {
+    const on = f.on;
+    let x: number | undefined;
+    f.on = null;
+    for (const gap of [200, 70]) {
+      for (let k = end - 100; k > w.def.startX + 150 && x == null; k -= 40) if (free(f, k) && others(f, k, gap)) x = k;
+    }
+    if (x == null) f.on = on;
+    else { f.x = x; f.by = w.ground(x) + 2; }
   }
 }

@@ -23,7 +23,7 @@ export const l4_01: LevelDef = {
     { type: 'rock', x: 1100, y: 330, w: 200 },
     { type: 'rock', x: 2450, y: 320, w: 200 },
   ],
-  flowers: [{ x: 420 }, { x: 950 }, { x: 2400 }, { x: 2800 }, { p: 0 }, { p: 1 }, { p: 2 }],
+  flowers: [{ x: 420 }, { x: 950 }, { x: 2400 }, { x: 2640 }, { p: 0 }, { p: 1 }, { p: 2 }],
   setup(w) {
     const mama = new Home(2900, w.ground(2900), () => { ctx.save(); ctx.translate(40, 0); drawDuck(1.8, false); ctx.restore(); }, () => drawDuck(1, false),
       ww => win(ww, { x: 2750, y: ww.ground(2750) - 190 }), 190);

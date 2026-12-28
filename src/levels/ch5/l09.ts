@@ -16,7 +16,7 @@ export const l5_09: LevelDef = {
   flowers: [{ x: 500 }, { x: 1300 }, { x: 2000 }, { x: 2800 }, { p: 0 }, { p: 2 }],
   setup(w) {
     const ns = [4, 7, 9];
-    const asks = ns.map((n, i) => new NumberAsk(900 + i * 700, 160, ['?'], n, starPatchLook(n), () => {}, 80));
+    const asks = ns.map((n, i) => new NumberAsk(900 + i * 700, 160, [{ icon: '⭐', n }, '= ?'], n, starPatchLook(n), () => {}, 80));
     const check: Entity = { z: 0, draw() {}, update(ww) { if (asks.every(a => a.solved) && ww.mode === 'play') win(ww, { x: 1600, y: 300 }); } };
     w.entities.push(...asks, check);
   },

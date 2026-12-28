@@ -25,6 +25,7 @@ export function drawClockFace(x: number, y: number, r: number, c: ClockTime, lit
 
 export class ClockTower implements Entity {
   z = -1;
+  room = 120;
   shown: ClockTime;
   solved = false;
   locked = false;            // true until the level says the clock may be used

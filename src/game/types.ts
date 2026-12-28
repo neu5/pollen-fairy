@@ -55,7 +55,13 @@ export interface Entity {
   drawOver?(w: World): void;  // bubbles and arrows, drawn on top of everything in the world
   carrying?(): boolean;       // the fairy holds something from this entity
   drop?(w: World): void;      // put it down: it goes back where it came from
+  room?: number;              // big things: keep sleepy flowers this far away
+  flowerSpots?(): Spot[];     // or say exactly which places flowers must keep clear
 }
+
+// A place flowers keep away from. y null = the whole column.
+// scenery = nothing to do there (so the level does not reach that far because of it).
+export interface Spot { x: number; y: number | null; r: number; scenery?: boolean }
 
 export interface LevelDef {
   id: string;               // 'chapter-level', e.g. '2-3'

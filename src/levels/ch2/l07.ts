@@ -18,7 +18,7 @@ export const l2_07: LevelDef = {
     { type: 'rock', x: 1550, y: 280, w: 200 },
     { type: 'branch', x: SCHOOL_X - 110, y: 380, w: 214 },
   ],
-  flowers: [{ x: 450 }, { x: 1000 }, { x: 1400 }, { x: 2000 }, { x: 3100 }, { p: 0 }, { p: 2 }],
+  flowers: [{ x: 450 }, { x: 1000 }, { x: 1400 }, { x: 2000 }, { x: 2680 }, { p: 0 }, { p: 2 }],
   setup(w) {
     const P = w.platforms;
     P[3].invisible = true;

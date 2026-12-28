@@ -150,7 +150,7 @@ function resume(): void {
   setScreen('level');
 }
 // leaving the tab or window pauses too
-document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); Sound.sleep(); } else Sound.wake(); });
 window.addEventListener('blur', pause);
 
 const muteBtn = $('mute');

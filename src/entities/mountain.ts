@@ -54,7 +54,7 @@ export class SignPost implements Entity, Blocker {
   update(w: World, dt: number): void {
     this.spinT = Math.max(0, this.spinT - dt);
     const near = w.mode === 'play' && playerNear(w, this.x, w.ground(this.x) - 110, 70);
-    if (near && !this.wasNear) {
+    if (near && !this.wasNear && !this.cleared) {   // a right sign stays right
       this.dir = DIRS[(DIRS.indexOf(this.dir) + 1) % 3]; this.spinT = 0.3; Sound.tick();
       if (this.cleared) { Sound.happy(); sparkleBurst(this.x, w.ground(this.x) - 110, 12); }
     }
@@ -121,6 +121,7 @@ export interface Stone { w: number; x: number; y: number; on: boolean }
 // A balance bridge: put stones on the right pan until it weighs the same as the left one.
 export class Scale implements Entity {
   z = 0;
+  room = 230;
   right: number[] = [];
   holding: Stone | null = null;
   dropped: Stone | null = null;   // just put down: don't pick it up again until the fairy walks away

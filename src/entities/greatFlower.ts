@@ -17,6 +17,8 @@ export class GreatFlower implements Entity {
     return { x: this.x + Math.sin(sway) * h, y: by - Math.cos(sway) * h, by, sway };
   }
 
+  flowerSpots() { return [{ x: this.x, y: null, r: 95, scenery: this.locked }]; }
+
   update(w: World, dt: number): void {
     if (!this.locked && w.mode === 'play' && Math.abs(w.player.x - this.x) < 100) {
       win(w, { x: this.x - 150, y: w.ground(this.x) - 190 });

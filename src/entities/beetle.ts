@@ -66,6 +66,7 @@ export class BigStone implements Entity {
   z = 0;
   pushed = 0;        // 0..1 how far it rolled away
   constructor(public x: number) {}
+  flowerSpots() { return [{ x: this.x, y: null, r: 130 }]; }
   update(): void {}
   draw(w: World): void {
     const x = this.x + this.pushed * 260, k = 1 - this.pushed * 0.5, a = 1 - clamp((this.pushed - 0.7) / 0.3, 0, 1);
