@@ -10,7 +10,7 @@ A calm 2D platformer for kids aged 5–8. You play a fairy who walks, flies and 
 
 ## Development
 
-Needs Node 18+.
+Needs Node 26 (`nvm use`).
 
 ```bash
 npm install
