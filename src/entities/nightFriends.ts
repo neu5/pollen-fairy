@@ -70,6 +70,7 @@ export class OwlTree implements Entity {
   }
   owlPos() { return { x: this.x - 110, y: this.branchY }; }
 
+  flowerSpots() { return [{ x: this.x, y: null, r: 230 }]; }
   update(w: World, dt: number): void {
     const o = this.owlPos();
     const near = w.mode === 'play' && playerNear(w, o.x, o.y - 40, 80);
@@ -185,6 +186,7 @@ export class Den implements Entity {
   }
   bedPos(w: World) { return { x: this.x, y: w.ground(this.x) - 20 }; }
 
+  flowerSpots() { return [{ x: this.x, y: null, r: 270 }]; }
   update(w: World, dt: number): void {
     this.t += dt;
     if (this.phase === 'work' && this.moss >= this.need.moss && this.out >= this.need.out) { this.phase = 'sunrise'; Sound.magic(); }

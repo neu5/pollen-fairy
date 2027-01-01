@@ -61,6 +61,7 @@ export const SEED: Thing = { kind: 'seed', draw: () => drawSeed(1.2) };
 // A patch of soil. Needs: seed → water → sun. Then a flower grows.
 export class SeedPatch implements Entity {
   z = -1;
+  room = 110;
   stage = 0;          // 0 needs seed, 1 needs water, 2 needs sun, 3 growing
   grow = 0;
   wasNear = false;
@@ -351,6 +352,7 @@ export const SEASONS: (() => void)[] = [
 
 export class SeasonTree implements Entity {
   z = -1;
+  room = 230;
   stage = 0;      // how many seasons are back in place
   canopy: { x: number; y: number; r: number }[] = [];
   constructor(public x: number) {

@@ -279,6 +279,7 @@ export class HidingCub implements Entity {
 // Mama fox at her den counts the cubs coming home.
 export class FoxDen implements Entity {
   z = -1;
+  room = 170;
   done = false;
   constructor(public x: number, public cubs: HidingCub[]) {}
   update(w: World): void {
@@ -361,6 +362,7 @@ export function drawMoth(x: number, y: number, col: string): void {
 // A stage under the moon where all the night friends dance at the end.
 export class MoonStage implements Entity {
   z = -1;
+  room = 330;
   open = false;
   danceT = -1;
   constructor(public x: number) {}

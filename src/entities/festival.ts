@@ -129,6 +129,7 @@ export class ColourStar implements Entity {
 
 export class SkyCastle implements Entity {
   z = -1;
+  room = 220;
   img: Sprite;
   constructor(public x: number, public y: number) {
     this.img = sprite(300, 290, 1.2, 0, g => drawCastle(g, 300, 290, CASTLE_PAL));
@@ -155,6 +156,7 @@ export class Lanterns implements Entity {
     const r = mulberry32(x0);
     for (let x = x0 + 30; x < x1; x += 60) this.pts.push({ x, c: RAINBOW[Math.floor(r() * 6)], ph: r() * TAU });
   }
+  flowerSpots() { return this.pts.map(p => ({ x: p.x, y: this.y, r: 90, scenery: true })); }
   sag(x: number): number { const u = (x - this.x0) / (this.x1 - this.x0); return this.y + Math.sin(u * Math.PI) * 50; }
   update(_w: World, dt: number): void { this.litT = Math.max(0, Math.min(1, this.litT + (this.lit ? dt : -dt) * 1.5)); }
   draw(w: World): void {

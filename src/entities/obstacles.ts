@@ -152,6 +152,12 @@ export class River implements Entity {
   wasIn = false;
   constructor(public a: number, public b: number, public surface: number) {}
 
+  flowerSpots() { 
+    // only the water: flowers on rocks above it are fine
+    const out = [];
+    for (let x = this.a; x <= this.b; x += 60) out.push({ x, y: this.surface, r: 60, scenery: true });
+    return out;
+  }
   update(w: World): void {
     const p = w.player;
     const inside = p.x > this.a && p.x < this.b && p.y > this.surface;
@@ -254,6 +260,7 @@ export class LeafBridge implements Entity, Blocker {
 // A cosy mushroom house where a friend lives.
 export class MushroomHouse implements Entity {
   z = -1;
+  room = 170;
   spots = [{ u: -0.55, v: 0.5, r: 9 }, { u: 0.1, v: 0.8, r: 11 }, { u: 0.6, v: 0.45, r: 8 }];
   constructor(public x: number, public col = { cap: '#ff6b7f', cap2: '#d9456f', spot: '#ffffff' }) {}
   update(): void {}

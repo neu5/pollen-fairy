@@ -18,6 +18,7 @@ export class Updraft implements Entity {
     for (let i = 0; i < 26; i++) this.fluff.push({ u: r() - 0.5, y: r(), ph: r() * TAU, sp: 0.25 + r() * 0.2 });
   }
 
+  flowerSpots() { return [{ x: this.x, y: null, r: this.width / 2 + 40 }]; }
   update(w: World, dt: number): void {
     const p = w.player;
     if (w.mode === 'play' && Math.abs(p.x - this.x) < this.width / 2 && p.y > this.top) {
@@ -72,6 +73,7 @@ function drawChick(flap: number, happy: boolean): void {
 
 export class Nest implements Entity {
   z = -1;
+  room = 140;
   canopy: { x: number; y: number; r: number }[] = [];
   constructor(public x: number, public y: number, public branch: Platform) {
     const r = mulberry32(Math.round(x));

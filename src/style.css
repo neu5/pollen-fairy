@@ -74,6 +74,7 @@ h1 span.b {
 }
 
 .big {
+  flex-shrink: 0;
   width: 124px;
   height: 124px;
   border-radius: 50%;
@@ -327,6 +328,16 @@ body[data-screen="level"] #drop.show { display: grid; animation: pop 0.25s ease-
 #map.tall .map-board { width: min(94vw, calc((100vh - 110px) * 560 / 1000)); aspect-ratio: 560 / 1000; }
 
 @media (pointer: coarse) { .keys { display: none; } }
+/* phone held sideways: everything on the title must fit */
+@media (max-height: 480px) {
+  #title { gap: 12px; padding: 10px; }
+  #title h1 { font-size: min(10vw, 19vh); }
+  #title .big { width: 92px; height: 92px; }
+  #title .tag { font-size: 18px; padding: 4px 20px; }
+  #title .keys { font-size: 15px; }
+}
+@media (max-height: 480px) { .card { zoom: 0.8; } .ward { zoom: 0.72; } .numbers-card { zoom: 1; } }
+@media (max-height: 350px) { .card { zoom: 0.68; } .ward { zoom: 0.62; } .numbers-card { zoom: 0.92; } }
 .debug-tag {
   position: fixed; left: 50%; bottom: 8px; translate: -50% 0; z-index: 10; pointer-events: none;
   background: rgba(40, 20, 70, 0.75); color: #fff; font-size: 13px; font-weight: 700;
@@ -335,6 +346,7 @@ body[data-screen="level"] #drop.show { display: grid; animation: pop 0.25s ease-
 
 /* ---------- dress-up ---------- */
 #wardrobe { background: radial-gradient(ellipse at 50% 50%, rgba(255, 250, 255, 0.6), rgba(255, 255, 255, 0.3) 75%); gap: 16px; }
+@media (max-height: 480px) { #wardrobe { flex-direction: row; } #wardrobe .ward { width: auto; } #wardrobe .row { flex-direction: column-reverse; } }
 .ward { display: flex; gap: 20px; align-items: stretch; max-width: 960px; width: 100%; justify-content: center; }
 .ward-preview {
   position: relative; flex: 0 0 auto; width: min(280px, 34vw); aspect-ratio: 3 / 4;
@@ -469,6 +481,14 @@ html, body, #game, .tbtn { touch-action: none; }
 .numbers-pad button.no { animation: shake 0.4s; background: #ffd6e4; }
 .numbers-pad button.hint { box-shadow: 0 5px 0 #f0b850, 0 0 0 4px #ffcf3a inset; background: #fff4cc; }
 .numbers-pad button.yes { background: #c8f5c8; box-shadow: 0 5px 0 #7ed08a; }
+@media (max-height: 480px) {
+  .numbers-card { gap: 10px; padding: 14px 22px 18px; }
+  .numbers-ask { font-size: 26px; padding: 0 44px; }
+  .numbers-ask .group { gap: 4px; max-width: none; }
+  .numbers-pad { gap: 8px 10px; }
+  .numbers-pad button { width: 76px; height: 24vh; max-height: 88px; border-radius: 18px; font-size: 26px; line-height: 1.1; }
+  .numbers-pad .dots { max-width: 60px; }
+}
 
 /* ---------- level goal ---------- */
 #intro { background: rgba(60, 40, 110, 0.3); }

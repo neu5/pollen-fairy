@@ -8,7 +8,7 @@ export const Sound = (() => {
   const CHORDS = [[130.81, 196.0, 329.63], [110.0, 164.81, 261.63], [87.31, 174.61, 220.0], [98.0, 146.83, 246.94]];
 
   function init() {
-    if (c) { if (c.state === 'suspended') c.resume(); return; }
+    if (c) { if (c.state !== 'running') c.resume(); return; }
     const AC = window.AudioContext || (window as any).webkitAudioContext;
     if (!AC) return;
     c = new AC();
@@ -87,7 +87,7 @@ export const Sound = (() => {
       oscs.forEach((o, i) => o.frequency.setTargetAtTime(CHORDS[ci][i], c.currentTime, 0.8));
     }, 7000);
     const musicBox = () => {
-      if (!muted) tone(PENTA[2 + Math.floor(Math.random() * 7)], { vol: 0.03, dur: 2.2, fx: 0.7 });
+      if (!muted && c.state === 'running') tone(PENTA[2 + Math.floor(Math.random() * 7)], { vol: 0.03, dur: 2.2, fx: 0.7 });
       setTimeout(musicBox, 1600 + Math.random() * 2600);
     };
     setTimeout(musicBox, 1500);
@@ -96,6 +96,9 @@ export const Sound = (() => {
   return {
     init, startAmbient, whoosh,
     get muted() { return muted; },
+    // the page is hidden / back again
+    sleep() { c?.suspend(); },
+    wake() { c?.resume(); },
     collect(n) {
       const i = (n - 1) % 7;
       bell(PENTA[i], 0.13); bell(PENTA[i + 2], 0.07, 0.1); bell(PENTA[i + 3], 0.05, 0.2);

@@ -11,6 +11,7 @@ import type { Entity, World } from '../game/types';
 
 export class Home implements Entity {
   z = -1;
+  room = 130;
   members: Wanderer[] = [];
   private fired = false;
   constructor(
